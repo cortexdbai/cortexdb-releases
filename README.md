@@ -1,85 +1,40 @@
-# cortexdb-releases
+# CortexDB.ai release archive
 
-This repository hosts **release binaries** for [CortexDB](https://cortexdb.ai) —
-a long-term memory platform for AI agents.
+[CortexDB.ai](https://cortexdb.ai) is a long-term memory layer for AI agents.
+This repository archives earlier public builds of the CortexDB server.
 
-The CortexDB source code is closed. Only prebuilt artifacts live here.
+## Start with the current release
 
-## Download
+- **Try CortexDB Cloud.** Follow the [Cloud quickstart](https://cortexdb.ai/docs/cloud)
+  to get an endpoint and store and recall your first memory.
+- **Run CortexDB on your own infrastructure.** Request a
+  [self-host license](https://cortexdb.ai/contact?topic=pilot). Current server
+  releases are distributed through the [customer portal](https://customer.cortexdb.ai).
+  The [self-hosting guide](https://cortexdb.ai/docs/self-hosting) explains how to
+  install the server and choose model and storage providers.
+- **Connect an existing agent.** Install [`cortexdbai`](https://pypi.org/project/cortexdbai/)
+  for Python, [`cortexdbai`](https://www.npmjs.com/package/cortexdbai) for TypeScript,
+  or [`cortexdb-mcp`](https://pypi.org/project/cortexdb-mcp/) for an MCP client.
+  See the [coding-agent guide](https://cortexdb.ai/docs/coding-agents) for setup.
 
-The fastest way to get CortexDB is the **Docker image** on Docker Hub. The
-published image uses OpenAI embeddings by default, so configure an embedding
-credential and a strong, stable CortexDB bearer before starting it:
+## Historical public builds
 
-```bash
-export OPENAI_API_KEY="..."
-export CORTEX_API_KEY="$(openssl rand -hex 32)"
+The latest artifact in this archive is [v0.8.21](https://github.com/cortexdbai/cortexdb-releases/releases/tag/v0.8.21),
+with Linux binaries for x86-64 and ARM64. Use the docs bundled with the archive
+for version-specific installation and API instructions. Each archive includes
+the license that governs its version.
 
-docker run -d \
-  --name cortexdb \
-  -p 127.0.0.1:3141:3141 \
-  -v cortexdb_data:/data \
-  -e OPENAI_API_KEY \
-  -e CORTEX_API_KEY \
-  cortexdb/cortexdb:latest
-```
-
-The loopback bind keeps the service local to the host. Data and administrative
-operations require `Authorization: Bearer <token>` using the configured
-`CORTEX_API_KEY`; liveness and readiness probes remain public. The image fails
-closed when its configured remote embedding provider lacks a usable key. See
-the [deployment documentation](https://cortexdb.ai/docs) before exposing the
-service beyond localhost or selecting another embedding provider.
-
-For a v0.9.10 binary install, grab a tarball from the
-[Releases](https://github.com/cortexdbai/cortexdb-releases/releases) tab. These
-tarballs require an Ubuntu 24.04-class userspace: glibc 2.39 and OpenSSL 3.
-Use the Docker image when the host does not meet that runtime floor; the image
-carries its required userspace.
-
-| Architecture | Required userspace                         | Asset                                   |
-| ------------ | ------------------------------------------ | --------------------------------------- |
-| x86_64       | Ubuntu 24.04-class (glibc 2.39, OpenSSL 3) | `cortexdb-<version>-linux-amd64.tar.gz` |
-| ARM64        | Ubuntu 24.04-class (glibc 2.39, OpenSSL 3) | `cortexdb-<version>-linux-arm64.tar.gz` |
-
-Each tarball contains the `cortexdb` binary, the WordNet asset bundle,
-bundled docs (Getting Started, API Reference, Production Deployment),
-and this license.
-
-Always grab releases through [cortexdb.ai/download](https://cortexdb.ai/download)
-when you can — it gives the project an accurate install count and helps us
-prioritize platform support.
-
-## Verify checksums
-
-Each archive has an adjacent `.sha256` file. Download both files into the same
-directory, then verify the archive (use `arm64` instead for that platform):
+To verify an archived binary, download the matching archive and `.sha256` file
+into the same directory, then check the checksum:
 
 ```bash
-sha256sum -c ./cortexdb-*-linux-amd64.tar.gz.sha256
+sha256sum -c cortexdb-0.8.21-linux-amd64.tar.gz.sha256
 ```
 
-## Quickstart
-
-After pulling the Docker image (or extracting the tarball and running
-`./cortexdb`), open <http://localhost:3141> in a browser. The built-in admin
-UI gives you a one-page view of what's stored, plus forms to add and recall
-memories; enter the same CortexDB bearer when prompted. Bundled docs live at
-<http://localhost:3141/docs>.
-
-For the API surface and configuration env vars, see the
-[Getting Started](https://cortexdb.ai/docs) page on the website.
-
-## License
-
-CortexDB v0.9.10 server binaries and its coordinated official client packages
-are licensed under the [Apache License 2.0](./LICENSE.txt). Each release archive
-includes the license that governs that version.
+For ARM64, use the corresponding `linux-arm64` checksum file.
 
 ## Support
 
-- **Docs**: <https://cortexdb.ai/docs>
-- **Issues**: file at <https://github.com/cortexdbai/cortexdb-releases/issues>
-  (binary / packaging issues only — source bugs go through Cortex Cloud
-  support channels)
-- **Enterprise**: <https://cortexdb.ai/contact>
+- [Current documentation](https://cortexdb.ai/docs)
+- [Archive packaging issues](https://github.com/cortexdbai/cortexdb-releases/issues)
+- [Cloud and enterprise support](https://cortexdb.ai/contact)
